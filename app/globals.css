@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: #fbfaf6;
+  --paper-dim: #f2eee5;
+  --ink: #15130f;
+  --ink-soft: #4a463d;
+  --gold: #b08a32;
+  --gold-soft: #ddc48b;
+  --emerald: #0e5c43;
+  --emerald-soft: #ddeae3;
+  --linen: #ddd0b8;
+  --line: rgba(21, 19, 15, 0.12);
+}
+
+.dark {
+  --paper: #141310;
+  --paper-dim: #1d1b16;
+  --ink: #f3efe4;
+  --ink-soft: #c9c2b0;
+  --gold: #ddc48b;
+  --gold-soft: #b08a32;
+  --emerald: #4fa084;
+  --emerald-soft: #1b342c;
+  --linen: #3a362a;
+  --line: rgba(243, 239, 228, 0.14);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+.eyebrow {
+  @apply flex items-center gap-2.5 text-[0.72rem] font-bold uppercase tracking-[0.22em] text-gold;
+}
+.eyebrow::before {
+  content: "";
+  @apply inline-block h-px w-[26px] bg-gold;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* stitched divider signature motif */
+.stitch-line {
+  stroke: var(--line);
+  stroke-width: 1.4;
+  stroke-dasharray: 9 9;
+  fill: none;
+}
+.stitch-dot {
+  fill: var(--paper);
+  stroke: var(--gold);
+  stroke-width: 1.4;
+}
